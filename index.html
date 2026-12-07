@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30-Day ML &amp; DL Sprint Checklist — Dec 7 to Jan 7</title>
+  <style>
+    :root {
+      --bg: #070b16;
+      --surface: #0e1528;
+      --card: #141f3a;
+      --card-hover: #1b294d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 5%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 8%, rgba(192, 132, 252, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px 16px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(20, 31, 58, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.65);
+    }
+
+    .b-ml { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
+    .b-dl { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.45); }
+    .b-win { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .b-date { color: #fde68a; border-color: rgba(251, 191, 36, 0.45); }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3.3vw, 2.35rem);
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff, #7dd3fc 48%, #e9d5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: rgba(7, 11, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .prog-wrap {
+      background: rgba(7, 11, 22, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .track {
+      height: 12px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #10b981);
+      transition: width 0.28s ease;
+    }
+
+    .controls {
+      position: sticky;
+      top: 8px;
+      z-index: 25;
+      margin-top: 16px;
+      background: rgba(14, 21, 40, 0.93);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search {
+      flex: 1 1 240px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover { background: var(--card-hover); }
+    .btn.active { background: linear-gradient(135deg, #6366f1, #06b6d4); border-color: transparent; }
+    .btn.save-btn { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .btn.warn:hover { border-color: rgba(248, 113, 113, 0.6); color: #fca5a5; }
+
+    .status-line {
+      font-size: 0.8rem;
+      color: #6ee7b7;
+      min-height: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-muted {
+      color: var(--muted);
+    }
+
+    .predone-panel {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .predone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .predone-list {
+      margin-top: 12px;
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 8px;
+    }
+
+    .predone-list.open { display: grid; }
+
+    .predone-chip {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      color: #a7f3d0;
+    }
+
+    .days-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .day-card.day-completed {
+      border-color: rgba(16, 185, 129, 0.8);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.28), 0 12px 30px rgba(16, 185, 129, 0.16);
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .day-num {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 11px;
+      border-radius: 10px;
+    }
+
+    .day-card.day-completed .day-num {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .day-date {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .day-pill-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+
+    .day-card.day-completed .day-pill-status {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+
+    .reward-preview {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: #fde68a;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .day-card.day-completed .reward-preview {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    .day-bar-wrap {
+      margin-bottom: 13px;
+    }
+
+    .day-bar-track {
+      height: 7px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .day-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      transition: width 0.22s ease;
+    }
+
+    .day-card.day-completed .day-bar-fill {
+      background: linear-gradient(90deg, #10b981, #34d399);
+    }
+
+    .video-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 9px;
+    }
+
+    .vid-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .vid-item:hover {
+      background: var(--card-hover);
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .vid-item.done {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .vid-item input[type="checkbox"] {
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      margin-top: 2px;
+      border-radius: 5px;
+      border: 2px solid #64748b;
+      background: rgba(7, 11, 22, 0.75);
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+    }
+
+    .vid-item input[type="checkbox"]:checked {
+      background: #10b981;
+      border-color: #10b981;
+    }
+
+    .vid-item input[type="checkbox"]:checked::before {
+      content: "✓";
+      color: #052e16;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .vid-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .track-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .t-ML { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .t-DL { background: rgba(192, 132, 252, 0.18); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.4); }
+    .t-BONUS { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+
+    .dur-tag {
+      color: var(--muted);
+    }
+
+    .vid-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .vid-item.done .vid-title {
+      text-decoration: line-through;
+      color: #a7f3d0;
+    }
+
+    .reward-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .reward-overlay.show {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .reward-card {
+      max-width: 460px;
+      width: 100%;
+      background: linear-gradient(155deg, #172554, #0f172a 60%, #064e3b);
+      border: 2px solid #34d399;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(16, 185, 129, 0.45), 0 24px 60px rgba(0, 0, 0, 0.7);
+      animation: popFlash 0.42s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    .reward-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+      margin-bottom: 12px;
+    }
+
+    .reward-trophy {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      animation: bounceTrophy 0.9s ease infinite alternate;
+    }
+
+    .reward-day-banner {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+
+    .reward-badge-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fde047;
+      margin: 0 0 6px;
+    }
+
+    .reward-desc {
+      margin: 0 0 20px;
+      color: #d1fae5;
+      font-size: 0.9rem;
+    }
+
+    .reward-btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+      color: #04131c;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popFlash {
+      0% { transform: scale(0.72); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes bounceTrophy {
+      from { transform: translateY(0px) scale(1); }
+      to { transform: translateY(-6px) scale(1.08); }
+    }
+
+    @media (max-width: 640px) {
+      .video-list { grid-template-columns: 1fr; }
+      .hero { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge b-date">Dec 7, 2026 → Jan 7, 2027 (30-Day Sprint)</span>
+        <span class="badge b-ml">ML Track: 16/134 Done · 118 Remaining</span>
+        <span class="badge b-dl">DL Track: 1/84 Done · 83 Remaining</span>
+        <span class="badge b-win">7 Videos/Day Target (4 ML + 3 DL)</span>
+      </div>
+      <h1>30-Day ML &amp; Deep Learning Sprint Checklist</h1>
+      <p class="sub">
+        Starts from <strong>Dec 8, 2026</strong> through <strong>Jan 6, 2027</strong> (completion target: <strong>Jan 7, 2027</strong>),
+        accounting for <strong>16 ML videos</strong> and <strong>1 DL video</strong> already completed. Completing all 7 daily slots triggers
+        a game-style <strong>COMPLETED DAY X!</strong> animation and flashes that day's reward, saved automatically in your browser with
+        snapshot &amp; JSON export/import recovery.
+      </p>
+
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="prog-wrap">
+        <div class="prog-top">
+          <span id="sprintProgLabel">30-Day Sprint Progress</span>
+          <span id="sprintProgPct">0%</span>
+        </div>
+        <div class="track"><div class="fill" id="sprintProgFill"></div></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="controls-top">
+        <input type="search" id="searchInput" class="search" placeholder="Search video title, topic, ML/DL track, or Day 1–30..." />
+        <div class="btn-row">
+          <button type="button" class="btn active" id="filterAll">All Days</button>
+          <button type="button" class="btn" id="filterIncomplete">Incomplete Days</button>
+          <button type="button" class="btn" id="filterCompleted">Completed Days</button>
+          <button type="button" class="btn save-btn" id="snapshotBtn">Save Recovery Snapshot</button>
+          <button type="button" class="btn" id="revertSnapshotBtn">Revert to Snapshot</button>
+          <button type="button" class="btn" id="exportBtn">Export Backup JSON</button>
+          <button type="button" class="btn" id="importBtn">Import Backup JSON</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+          <button type="button" class="btn warn" id="resetBtn">Reset Sprint Ticks</button>
+        </div>
+      </div>
+      <div class="status-line">
+        <span id="statusMessage">Auto-saving to browser storage (localStorage + window.name backup).</span>
+        <span class="status-muted" id="snapshotMeta">No manual snapshot saved yet.</span>
+      </div>
+    </div>
+
+    <div class="predone-panel">
+      <div class="predone-head" id="togglePreDone">
+        <div>
+          <strong>Already Completed Before Sprint (17 Videos: ML #1–#16 &amp; DL #1)</strong>
+          <div style="font-size:0.8rem;color:var(--muted)">Click to view/hide the 16 ML videos and 1 DL video already marked done.</div>
+        </div>
+        <span class="badge b-win" id="preDoneToggleLabel">Show 17 Completed</span>
+      </div>
+      <div class="predone-list" id="preDoneList"></div>
+    </div>
+
+    <main class="days-list" id="daysContainer"></main>
+  </div>
+
+  <div class="reward-overlay" id="rewardOverlay" role="dialog" aria-modal="true" aria-labelledby="rewardDayBanner">
+    <div class="reward-card">
+      <div class="reward-kicker">LEVEL UP · DAILY QUEST CLEARED</div>
+      <div class="reward-trophy">🏆</div>
+      <h2 class="reward-day-banner" id="rewardDayBanner">COMPLETED DAY 1!</h2>
+      <div class="reward-badge-name" id="rewardBadgeName">Reward Unlocked</div>
+      <p class="reward-desc" id="rewardDesc"></p>
+      <button type="button" class="reward-btn" id="closeRewardBtn">Claim Reward &amp; Continue</button>
+    </div>
+  </div>
+
+  <script>
+    const SPRINT_DATA = {"scheduleDays": [{"day": 1, "dateStr": "Tue, Dec 08, 2026", "rewardTitle": "Arcade Coin Burst", "rewardDesc": "Unlocked +100 XP & First Sprint Badge!", "videos": [{"id": "ml-17", "track": "ML", "num": 17, "dur": "22:50", "title": "Fetching Data From an API | Day 17 | 100 Days of Machine Learning"}, {"id": "ml-18", "track": "ML", "num": 18, "dur": "37:49", "title": "Fetching data using Web Scraping | Day 18 | 100 Days of Machine Learning"}, {"id": "ml-19", "track": "ML", "num": 19, "dur": "15:23", "title": "Understanding Your Data | Day 19 | 100 Days of Machine Learning"}, {"id": "ml-20", "track": "ML", "num": 20, "dur": "30:31", "title": "EDA using Univariate Analysis | Day 20 | 100 Days of Machine Learning"}, {"id": "dl-2", "track": "DL", "num": 2, "dur": "1:06:58", "title": "What is Deep Learning? Deep Learning Vs Machine Learning | Complete Deep Learning Course"}, {"id": "dl-3", "track": "DL", "num": 3, "dur": "33:16", "title": "Types of Neural Networks | History of Deep Learning | Applications of Deep Learning"}, {"id": "dl-4", "track": "DL", "num": 4, "dur": "38:34", "title": "What is a Perceptron? Perceptron Vs Neuron | Perceptron Geometric Intuition"}]}, {"day": 2, "dateStr": "Wed, Dec 09, 2026", "rewardTitle": "Neural Spark", "rewardDesc": "Unlocked Pattern Hunter Emblem!", "videos": [{"id": "ml-21", "track": "ML", "num": 21, "dur": "38:03", "title": "EDA using Bivariate and Multivariate Analysis | Day 21 | 100 Days of Machine Learning"}, {"id": "ml-22", "track": "ML", "num": 22, "dur": "13:04", "title": "Pandas Profiling | Day 22 | 100 Days of Machine Learning"}, {"id": "ml-23", "track": "ML", "num": 23, "dur": "24:52", "title": "What is Feature Engineering | Day 23 | 100 Days of Machine Learning"}, {"id": "ml-24", "track": "ML", "num": 24, "dur": "32:38", "title": "Feature Scaling - Standardization | Day 24 | 100 Days of Machine Learning"}, {"id": "dl-5", "track": "DL", "num": 5, "dur": "51:45", "title": "Perceptron Trick | How to train a Perceptron | Perceptron Part 2 |  Deep Learning Full Course"}, {"id": "dl-6", "track": "DL", "num": 6, "dur": "59:13", "title": "Perceptron Loss Function | Hinge Loss | Binary Cross Entropy | Sigmoid Function"}, {"id": "dl-7", "track": "DL", "num": 7, "dur": "7:39", "title": "Problem with Perceptron"}]}, {"day": 3, "dateStr": "Thu, Dec 10, 2026", "rewardTitle": "Data Alchemist", "rewardDesc": "Unlocked Feature Forger Crest!", "videos": [{"id": "ml-25", "track": "ML", "num": 25, "dur": "23:31", "title": "Feature Scaling - Normalization | MinMaxScaling | MaxAbsScaling | RobustScaling"}, {"id": "ml-26", "track": "ML", "num": 26, "dur": "19:53", "title": "Encoding Categorical Data | Ordinal Encoding | Label Encoding"}, {"id": "ml-27", "track": "ML", "num": 27, "dur": "30:12", "title": "One Hot Encoding | Handling Categorical Data | Day 27 | 100 Days of Machine Learning"}, {"id": "ml-28", "track": "ML", "num": 28, "dur": "15:41", "title": "Column Transformer in Machine Learning | How to use ColumnTransformer in Sklearn"}, {"id": "dl-8", "track": "DL", "num": 8, "dur": "13:24", "title": "MLP Notation"}, {"id": "dl-9", "track": "DL", "num": 9, "dur": "37:46", "title": "Multi Layer Perceptron | MLP Intuition"}, {"id": "dl-10", "track": "DL", "num": 10, "dur": "15:31", "title": "Forward Propagation | How a neural network predicts output?"}]}, {"day": 4, "dateStr": "Fri, Dec 11, 2026", "rewardTitle": "Gradient Runner", "rewardDesc": "Unlocked Momentum Boost Medal!", "videos": [{"id": "ml-29", "track": "ML", "num": 29, "dur": "45:39", "title": "Machine Learning Pipelines A-Z | Day 29 | 100 Days of Machine Learning"}, {"id": "ml-30", "track": "ML", "num": 30, "dur": "32:13", "title": "Function Transformer | Log Transform | Reciprocal Transform | Square Root Transform"}, {"id": "ml-31", "track": "ML", "num": 31, "dur": "21:28", "title": "Power Transformer | Box - Cox Transform | Yeo - Johnson Transform"}, {"id": "ml-32", "track": "ML", "num": 32, "dur": "38:25", "title": "Binning and Binarization | Discretization | Quantile Binning | KMeans Binning"}, {"id": "dl-11", "track": "DL", "num": 11, "dur": "35:23", "title": "Customer Churn Prediction using ANN | Keras and Tensorflow | Deep Learning Classification"}, {"id": "dl-12", "track": "DL", "num": 12, "dur": "28:40", "title": "Handwritten Digit Classification using ANN | MNIST Dataset"}, {"id": "dl-13", "track": "DL", "num": 13, "dur": "17:43", "title": "Graduate Admission Prediction using ANN"}]}, {"day": 5, "dateStr": "Sat, Dec 12, 2026", "rewardTitle": "Model Architect", "rewardDesc": "Unlocked Blueprint Master Trophy!", "videos": [{"id": "ml-33", "track": "ML", "num": 33, "dur": "12:10", "title": "Handling Mixed Variables | Feature Engineering"}, {"id": "ml-34", "track": "ML", "num": 34, "dur": "14:18", "title": "Handling Date and Time Variables | Day 34 | 100 Days of Machine Learning"}, {"id": "ml-35", "track": "ML", "num": 35, "dur": "24:54", "title": "Handling Missing Data | Part 1 | Complete Case Analysis"}, {"id": "ml-36", "track": "ML", "num": 36, "dur": "31:21", "title": "Handling missing data | Numerical Data | Simple Imputer"}, {"id": "dl-14", "track": "DL", "num": 14, "dur": "59:56", "title": "Loss Functions in Deep Learning | Deep Learning | CampusX"}, {"id": "dl-15", "track": "DL", "num": 15, "dur": "54:19", "title": "Backpropagation in Deep Learning | Part 1 | The What?"}, {"id": "dl-16", "track": "DL", "num": 16, "dur": "59:56", "title": "Backpropagation Part 2 | The How | Complete Deep Learning Playlist"}]}, {"day": 6, "dateStr": "Sun, Dec 13, 2026", "rewardTitle": "Tensor Voyager", "rewardDesc": "Unlocked Multi-Dim Explorer Badge!", "videos": [{"id": "ml-37", "track": "ML", "num": 37, "dur": "13:34", "title": "Handling Missing Categorical Data | Simple Imputer | Most Frequent Imputation | Missing Category Imp"}, {"id": "ml-38", "track": "ML", "num": 38, "dur": "37:05", "title": "Missing Indicator | Random Sample Imputation | Handling Missing Data Part 4"}, {"id": "ml-39", "track": "ML", "num": 39, "dur": "24:27", "title": "KNN Imputer | Multivariate Imputation | Handling Missing Data Part 5"}, {"id": "ml-40", "track": "ML", "num": 40, "dur": "18:31", "title": "Multivariate Imputation by Chained Equations for Missing Value | MICE Algorithm | Iterative Imputer"}, {"id": "dl-17", "track": "DL", "num": 17, "dur": "40:21", "title": "Backpropagation Part 3 | The Why | Complete Deep Learning Playlist"}, {"id": "dl-18", "track": "DL", "num": 18, "dur": "32:16", "title": "Vanishing Gradient Problem in ANN | Exploding Gradient Problem | Code Example"}, {"id": "dl-19", "track": "DL", "num": 19, "dur": "25:24", "title": "MLP Memoization | Complete Deep Learning Playlist"}]}, {"day": 7, "dateStr": "Mon, Dec 14, 2026", "rewardTitle": "Hyperion Streak", "rewardDesc": "Unlocked 7-Day Iron Streak Crown!", "videos": [{"id": "ml-41", "track": "ML", "num": 41, "dur": "17:07", "title": "What are Outliers | Outliers in Machine Learning"}, {"id": "ml-42", "track": "ML", "num": 42, "dur": "17:46", "title": "Outlier Detection and Removal using Z-score Method | Handling Outliers Part 2"}, {"id": "ml-43", "track": "ML", "num": 43, "dur": "14:05", "title": "Outlier Detection and Removal using the IQR Method | Handing Outliers Part 3"}, {"id": "ml-44", "track": "ML", "num": 44, "dur": "16:23", "title": "Outlier Detection using the Percentile Method | Winsorization Technique"}, {"id": "dl-20", "track": "DL", "num": 20, "dur": "37:53", "title": "Gradient Descent in Neural Networks | Batch vs Stochastics vs Mini Batch Gradient Descent"}, {"id": "dl-21", "track": "DL", "num": 21, "dur": "30:24", "title": "How to Improve the Performance of a Neural Network"}, {"id": "dl-22", "track": "DL", "num": 22, "dur": "12:00", "title": "Early Stopping In Neural Networks | End to End Deep Learning Course"}]}, {"day": 8, "dateStr": "Tue, Dec 15, 2026", "rewardTitle": "Matrix Breaker", "rewardDesc": "Unlocked Linear Algebra Shield!", "videos": [{"id": "ml-45", "track": "ML", "num": 45, "dur": "12:22", "title": "Feature Construction | Feature Splitting"}, {"id": "ml-46", "track": "ML", "num": 46, "dur": "15:25", "title": "Curse of Dimensionality"}, {"id": "ml-47", "track": "ML", "num": 47, "dur": "33:54", "title": "Principle Component Analysis  (PCA) | Part 1 | Geometric Intuition"}, {"id": "ml-48", "track": "ML", "num": 48, "dur": "56:17", "title": "Principle Component Analysis (PCA) | Part 2 | Problem Formulation and Step by Step Solution"}, {"id": "dl-23", "track": "DL", "num": 23, "dur": "16:55", "title": "Data Scaling in Neural Network | Feature Scaling in ANN | End to End Deep Learning Course"}, {"id": "dl-24", "track": "DL", "num": 24, "dur": "27:51", "title": "Dropout Layer in Deep Learning | Dropouts in ANN | End to End Deep Learning"}, {"id": "dl-25", "track": "DL", "num": 25, "dur": "19:17", "title": "Dropout Layers in ANN | Code Example | Regression | Classification"}]}, {"day": 9, "dateStr": "Wed, Dec 16, 2026", "rewardTitle": "Loss Tamer", "rewardDesc": "Unlocked Convergence Gem!", "videos": [{"id": "ml-49", "track": "ML", "num": 49, "dur": "43:26", "title": "Principle Component Analysis(PCA) | Part 3 | Code Example and Visualization"}, {"id": "ml-50", "track": "ML", "num": 50, "dur": "33:36", "title": "Simple Linear Regression | Code + Intuition | Simplest Explanation in Hindi"}, {"id": "ml-51", "track": "ML", "num": 51, "dur": "53:31", "title": "Simple Linear Regression | Mathematical Formulation | Coding from Scratch"}, {"id": "ml-52", "track": "ML", "num": 52, "dur": "43:56", "title": "Regression Metrics | MSE, MAE & RMSE | R2 Score & Adjusted R2 Score"}, {"id": "dl-26", "track": "DL", "num": 26, "dur": "35:57", "title": "Regularization in Deep Learning | L2 Regularization in ANN | L1 Regularization | Weight Decay in ANN"}, {"id": "dl-27", "track": "DL", "num": 27, "dur": "44:52", "title": "Activation Functions in Deep Learning | Sigmoid, Tanh and Relu Activation Function"}, {"id": "dl-28", "track": "DL", "num": 28, "dur": "33:25", "title": "Relu Variants Explained | Leaky Relu | Parametric Relu | Elu | Selu | Activation Functions Part 2"}]}, {"day": 10, "dateStr": "Thu, Dec 17, 2026", "rewardTitle": "Pipeline Pro", "rewardDesc": "Unlocked End-to-End Flow Star!", "videos": [{"id": "ml-53", "track": "ML", "num": 53, "dur": "20:57", "title": "Multiple Linear Regression | Geometric Intuition & Code"}, {"id": "ml-54", "track": "ML", "num": 54, "dur": "48:11", "title": "Multiple Linear Regression | Part 2 | Mathematical Formulation From Scratch"}, {"id": "ml-55", "track": "ML", "num": 55, "dur": "16:01", "title": "Multiple Linear Regression | Part 3 | Code From Scratch"}, {"id": "ml-56", "track": "ML", "num": 56, "dur": "17:38", "title": "What are the main Assumptions of Linear Regression? | Top 5 Assumptions of Linear Regression"}, {"id": "dl-29", "track": "DL", "num": 29, "dur": "49:24", "title": "Weight Initialization Techniques | What not to do? | Deep Learning"}, {"id": "dl-30", "track": "DL", "num": 30, "dur": "21:07", "title": "Xavier/Glorat And He Weight Initialization in Deep Learning"}, {"id": "dl-31", "track": "DL", "num": 31, "dur": "43:39", "title": "Batch Normalization in Deep Learning | Batch Learning in Keras"}]}, {"day": 11, "dateStr": "Fri, Dec 18, 2026", "rewardTitle": "Deep Diver", "rewardDesc": "Unlocked Backprop Navigator!", "videos": [{"id": "ml-57", "track": "ML", "num": 57, "dur": "1:57:56", "title": "Gradient Descent From Scratch | End to End Gradient Descent | Gradient Descent Animation"}, {"id": "ml-58", "track": "ML", "num": 58, "dur": "1:04:49", "title": "Batch Gradient Descent with Code Demo | Simple Explanation in Hindi"}, {"id": "ml-59", "track": "ML", "num": 59, "dur": "49:35", "title": "Stochastic Gradient Descent"}, {"id": "ml-60", "track": "ML", "num": 60, "dur": "22:10", "title": "Mini-Batch Gradient Descent"}, {"id": "dl-32", "track": "DL", "num": 32, "dur": "22:34", "title": "Optimizers in Deep Learning | Part 1 | Complete Deep Learning Course"}, {"id": "dl-33", "track": "DL", "num": 33, "dur": "18:51", "title": "Exponentially Weighted Moving Average or Exponential Weighted Average | Deep Learning"}, {"id": "dl-34", "track": "DL", "num": 34, "dur": "38:25", "title": "SGD with Momentum Explained in Detail with Animations | Optimizers in Deep Learning Part 2"}]}, {"day": 12, "dateStr": "Sat, Dec 19, 2026", "rewardTitle": "Ensemble Vanguard", "rewardDesc": "Unlocked Forest & Boost Banner!", "videos": [{"id": "ml-61", "track": "ML", "num": 61, "dur": "26:46", "title": "Polynomial Regression | Machine Learning"}, {"id": "ml-62", "track": "ML", "num": 62, "dur": "8:05", "title": "Bias Variance Trade-off | Overfitting and Underfitting in Machine Learning"}, {"id": "ml-63", "track": "ML", "num": 63, "dur": "19:58", "title": "Ridge Regression Part 1 | Geometric Intuition and Code | Regularized Linear Models"}, {"id": "ml-64", "track": "ML", "num": 64, "dur": "43:41", "title": "Ridge Regression Part 2 | Mathematical Formulation & Code from scratch | Regularized Linear Models"}, {"id": "dl-35", "track": "DL", "num": 35, "dur": "27:50", "title": "Nesterov Accelerated Gradient (NAG) Explained in Detail | Animations | Optimizers in Deep Learning"}, {"id": "dl-36", "track": "DL", "num": 36, "dur": "26:29", "title": "AdaGrad Explained in Detail with Animations | Optimizers in Deep Learning Part 4"}, {"id": "dl-37", "track": "DL", "num": 37, "dur": "12:38", "title": "RMSProp Explained in Detail with Animations | Optimizers in Deep Learning Part 5"}]}, {"day": 13, "dateStr": "Sun, Dec 20, 2026", "rewardTitle": "Halfway Titan", "rewardDesc": "Unlocked 50% Sprint Milestone Relic!", "videos": [{"id": "ml-65", "track": "ML", "num": 65, "dur": "18:43", "title": "Ridge Regression Part 3 | Gradient Descent | Regularized Linear Models"}, {"id": "ml-66", "track": "ML", "num": 66, "dur": "30:17", "title": "5 Key Points - Ridge Regression | Part 4 | Regularized Linear Models"}, {"id": "ml-67", "track": "ML", "num": 67, "dur": "28:37", "title": "Lasso Regression | Intuition and Code Sample | Regularized Linear Models"}, {"id": "ml-68", "track": "ML", "num": 68, "dur": "24:30", "title": "Why Lasso Regression creates sparsity?"}, {"id": "dl-38", "track": "DL", "num": 38, "dur": "12:39", "title": "Adam Optimizer Explained in Detail with Animations | Optimizers in Deep Learning Part 5"}, {"id": "dl-39", "track": "DL", "num": 39, "dur": "1:05:34", "title": "Keras Tuner | Hyperparameter Tuning a Neural Network"}, {"id": "dl-40", "track": "DL", "num": 40, "dur": "27:10", "title": "What is Convolutional Neural Network (CNN) | CNN Intution"}]}, {"day": 14, "dateStr": "Mon, Dec 21, 2026", "rewardTitle": "Kernel Crafter", "rewardDesc": "Unlocked Margin & Kernel Seal!", "videos": [{"id": "ml-69", "track": "ML", "num": 69, "dur": "11:41", "title": "ElasticNet Regression | Intuition and Code Example | Regularized Linear Models"}, {"id": "ml-70", "track": "ML", "num": 70, "dur": "47:06", "title": "Logistic Regression Part 1 | Perceptron Trick"}, {"id": "ml-71", "track": "ML", "num": 71, "dur": "17:07", "title": "Logistic Regression Part 2 | Perceptron Trick Code"}, {"id": "ml-72", "track": "ML", "num": 72, "dur": "40:44", "title": "Logistic Regression Part 3 | Sigmoid Function | 100 Days of ML"}, {"id": "dl-41", "track": "DL", "num": 41, "dur": "15:02", "title": "CNN Vs Visual Cortex | The Famous Cat Experiment | History of CNN"}, {"id": "dl-42", "track": "DL", "num": 42, "dur": "29:14", "title": "CNN Part 3 | Convolution Operation"}, {"id": "dl-43", "track": "DL", "num": 43, "dur": "24:26", "title": "Padding & Strides in CNN | CNN Lecture 4 | Deep Learning"}]}, {"day": 15, "dateStr": "Tue, Dec 22, 2026", "rewardTitle": "Sequence Sentinel", "rewardDesc": "Unlocked Temporal Memory Compass!", "videos": [{"id": "ml-73", "track": "ML", "num": 73, "dur": "29:03", "title": "Logistic Regression Part 4 | Loss Function | Maximum Likelihood | Binary Cross Entropy"}, {"id": "ml-74", "track": "ML", "num": 74, "dur": "5:57", "title": "Derivative of Sigmoid Function"}, {"id": "ml-75", "track": "ML", "num": 75, "dur": "36:42", "title": "Logistic Regression Part 5 | Gradient Descent & Code From Scratch"}, {"id": "ml-76", "track": "ML", "num": 76, "dur": "34:08", "title": "Accuracy and Confusion Matrix | Type 1 and Type 2 Errors | Classification Metrics Part 1"}, {"id": "dl-44", "track": "DL", "num": 44, "dur": "27:54", "title": "Pooling Layer in CNN | MaxPooling in Convolutional Neural Network"}, {"id": "dl-45", "track": "DL", "num": 45, "dur": "20:00", "title": "CNN Architecture | LeNet -5 Architecture"}, {"id": "dl-46", "track": "DL", "num": 46, "dur": "17:42", "title": "Comparing CNN Vs ANN  | CampusX"}]}, {"day": 16, "dateStr": "Wed, Dec 23, 2026", "rewardTitle": "Attention Seeker", "rewardDesc": "Unlocked Self-Attention Prism!", "videos": [{"id": "ml-77", "track": "ML", "num": 77, "dur": "42:42", "title": "Precision, Recall and F1 Score | Classification Metrics Part 2"}, {"id": "ml-78", "track": "ML", "num": 78, "dur": "1:11:15", "title": "ROC Curve in Machine Learning | ROC-AUC in Machine Learning Simplified | CampusX"}, {"id": "ml-79", "track": "ML", "num": 79, "dur": "38:21", "title": "Softmax Regression || Multinomial Logistic Regression || Logistic Regression Part 6"}, {"id": "ml-80", "track": "ML", "num": 80, "dur": "9:11", "title": "Polynomial Features in Logistic Regression | Non Linear Logistic Regression | Logistic Regression 7"}, {"id": "dl-47", "track": "DL", "num": 47, "dur": "36:21", "title": "Backpropagation in CNN | Part 1 | Deep Learning"}, {"id": "dl-48", "track": "DL", "num": 48, "dur": "43:27", "title": "CNN Backpropagation Part 2 | How Backpropagation works on Convolution, Maxpooling and Flatten Layers"}, {"id": "dl-49", "track": "DL", "num": 49, "dur": "27:29", "title": "Cat Vs Dog Image Classification Project | Deep Learning Project | CNN Project"}]}, {"day": 17, "dateStr": "Thu, Dec 24, 2026", "rewardTitle": "Transformer Forge", "rewardDesc": "Unlocked Multi-Head Relic!", "videos": [{"id": "ml-81", "track": "ML", "num": 81, "dur": "13:07", "title": "Logistic Regression Hyperparameters || Logistic Regression Part 8"}, {"id": "ml-82", "track": "ML", "num": 82, "dur": "9:26", "title": "Naive Bayes Classifier | Part 1 | Conditional Probability"}, {"id": "ml-83", "track": "ML", "num": 83, "dur": "7:59", "title": "Naive Bayes Classifier | Part 2 | Independent Events in Probability"}, {"id": "ml-84", "track": "ML", "num": 84, "dur": "1:49", "title": "Naive Bayes Classifier | Part 3 | Mutually Exclusive Events"}, {"id": "dl-50", "track": "DL", "num": 50, "dur": "26:49", "title": "Data Augmentation in Deep Learning | CNN"}, {"id": "dl-51", "track": "DL", "num": 51, "dur": "24:28", "title": "Pretrained models in CNN | ImageNET Dataset | ILSVRC | Keras Code"}, {"id": "dl-52", "track": "DL", "num": 52, "dur": "13:03", "title": "What does a CNN see? | Visualizing CNN Filters and Feature Maps | CampusX"}]}, {"day": 18, "dateStr": "Fri, Dec 25, 2026", "rewardTitle": "Cluster Command", "rewardDesc": "Unlocked Unsupervised Radar!", "videos": [{"id": "ml-85", "track": "ML", "num": 85, "dur": "4:27", "title": "Naive Bayes Classifier | Part 4 | Bayes Theorem in Probability"}, {"id": "ml-86", "track": "ML", "num": 86, "dur": "9:00", "title": "Naive Bayes Classifier | Part 5 | Problem based upon Bayes Theorem"}, {"id": "ml-87", "track": "ML", "num": 87, "dur": "14:44", "title": "Naive Bayes Classifier | Part 6 | Intuition"}, {"id": "ml-88", "track": "ML", "num": 88, "dur": "19:09", "title": "Naive Bayes Classifier | Part 7 | Mathematics behind Naive Bayes Algorithm"}, {"id": "dl-53", "track": "DL", "num": 53, "dur": "33:53", "title": "What is Transfer Learning? Transfer Learning in Keras | Fine Tuning Vs Feature Extraction"}, {"id": "dl-54", "track": "DL", "num": 54, "dur": "25:38", "title": "Keras Functional Model | How to build non-linear Neural Networks?"}, {"id": "dl-55", "track": "DL", "num": 55, "dur": "30:19", "title": "Why RNNs are needed | RNNs Vs ANNs | RNN Part 1"}]}, {"day": 19, "dateStr": "Sat, Dec 26, 2026", "rewardTitle": "Optimization Ace", "rewardDesc": "Unlocked Bayesian Tuner Medal!", "videos": [{"id": "ml-89", "track": "ML", "num": 89, "dur": "16:03", "title": "Naive Bayes Classifier | Part 8 | Simple Example Code"}, {"id": "ml-90", "track": "ML", "num": 90, "dur": "8:47", "title": "Naive Bayes Part 9 | Handling Numerical Data"}, {"id": "ml-91", "track": "ML", "num": 91, "dur": "52:01", "title": "What is K Nearest Neighbors? | KNN Explained in Hindi | Simple Overview in 1 Video | CampusX"}, {"id": "ml-92", "track": "ML", "num": 92, "dur": "11:46", "title": "Support Vector Machines | Geometric Intuition"}, {"id": "dl-56", "track": "DL", "num": 56, "dur": "41:44", "title": "Recurrent Neural Network | Forward Propagation | Architecture"}, {"id": "dl-57", "track": "DL", "num": 57, "dur": "36:57", "title": "RNN Sentiment Analysis | RNN Code Example in Keras | CampusX"}, {"id": "dl-58", "track": "DL", "num": 58, "dur": "22:20", "title": "Types of RNN | Many to Many | One to Many | Many to One RNNs"}]}, {"day": 20, "dateStr": "Sun, Dec 27, 2026", "rewardTitle": "Encoder Sage", "rewardDesc": "Unlocked Seq2Seq Scroll!", "videos": [{"id": "ml-93", "track": "ML", "num": 93, "dur": "34:54", "title": "Mathematics of SVM | Support Vector Machines | Hard margin SVM"}, {"id": "ml-94", "track": "ML", "num": 94, "dur": "14:38", "title": "Mathematics of Support Vector Machine | Soft Margin SVM"}, {"id": "ml-95", "track": "ML", "num": 95, "dur": "6:18", "title": "Kernel Trick in SVM | Geometric Intuition"}, {"id": "ml-96", "track": "ML", "num": 96, "dur": "14:04", "title": "Kernel Trick in SVM | Code Example"}, {"id": "dl-59", "track": "DL", "num": 59, "dur": "33:58", "title": "How Backpropagation works in RNN | Backpropagation Through Time"}, {"id": "dl-60", "track": "DL", "num": 60, "dur": "32:18", "title": "Problems with RNN | 100 Days of Deep Learning"}, {"id": "dl-61", "track": "DL", "num": 61, "dur": "42:18", "title": "LSTM | Long Short Term Memory | Part 1 | The What? | CampusX"}]}, {"day": 21, "dateStr": "Mon, Dec 28, 2026", "rewardTitle": "Decoder Paladin", "rewardDesc": "Unlocked Autoregressive Blade!", "videos": [{"id": "ml-97", "track": "ML", "num": 97, "dur": "58:29", "title": "Decision Trees Geometric Intuition | Entropy | Gini impurity | Information Gain"}, {"id": "ml-98", "track": "ML", "num": 98, "dur": "27:23", "title": "Decision Trees - Hyperparameters | Overfitting and Underfitting in Decision Trees"}, {"id": "ml-99", "track": "ML", "num": 99, "dur": "35:15", "title": "Regression Trees | Decision Trees Part 3"}, {"id": "ml-100", "track": "ML", "num": 100, "dur": "18:36", "title": "Awesome Decision Tree Visualization using dtreeviz library"}, {"id": "dl-62", "track": "DL", "num": 62, "dur": "1:10:13", "title": "LSTM Architecture | Part 2 | The How? | CampusX"}, {"id": "dl-63", "track": "DL", "num": 63, "dur": "1:00:05", "title": "LSTM | Part 3 | Next Word Predictor Using | CampusX"}, {"id": "dl-64", "track": "DL", "num": 64, "dur": "1:26:22", "title": "Gated Recurrent Unit | Deep Learning | GRU | CampusX"}]}, {"day": 22, "dateStr": "Tue, Dec 29, 2026", "rewardTitle": "Inference Knight", "rewardDesc": "Unlocked Low-Latency Gauntlet!", "videos": [{"id": "ml-101", "track": "ML", "num": 101, "dur": "37:43", "title": "Introduction to Ensemble Learning | Ensemble Techniques in Machine Learning"}, {"id": "ml-102", "track": "ML", "num": 102, "dur": "16:30", "title": "Voting Ensemble |  Introduction and Core Idea | Part 1"}, {"id": "ml-103", "track": "ML", "num": 103, "dur": "23:50", "title": "Voting Ensemble | Classification | Voting Classifier | Hard Voting Vs Soft Voting | Part 2"}, {"id": "ml-104", "track": "ML", "num": 104, "dur": "10:57", "title": "Voting Ensemble | Regression | Part 3"}, {"id": "dl-65", "track": "DL", "num": 65, "dur": "45:08", "title": "Deep RNNs | Stacked RNNs | Stacked LSTMs | Stacked GRUs | CampusX"}, {"id": "dl-66", "track": "DL", "num": 66, "dur": "25:41", "title": "Bidirectional RNN | BiLSTM | Bidirectional LSTM | Bidirectional GRU"}, {"id": "dl-67", "track": "DL", "num": 67, "dur": "1:27:06", "title": "The Epic History of Large Language Models (LLMs) | From LSTMs to ChatGPT | CampusX"}]}, {"day": 23, "dateStr": "Wed, Dec 30, 2026", "rewardTitle": "Systems Strategist", "rewardDesc": "Unlocked Full-Stack ML Sigil!", "videos": [{"id": "ml-105", "track": "ML", "num": 105, "dur": "31:13", "title": "Bagging | Introduction | Part 1"}, {"id": "ml-106", "track": "ML", "num": 106, "dur": "22:32", "title": "Bagging Ensemble | Part 2 | Bagging Classifiers"}, {"id": "ml-107", "track": "ML", "num": 107, "dur": "10:55", "title": "Bagging Ensemble | Part 3 | Bagging Regressor"}, {"id": "ml-108", "track": "ML", "num": 108, "dur": "33:55", "title": "Introduction to Random Forest | Intuition behind the Algorithm"}, {"id": "dl-68", "track": "DL", "num": 68, "dur": "1:13:42", "title": "Encoder Decoder | Sequence-to-Sequence Architecture | Deep Learning | CampusX"}, {"id": "dl-69", "track": "DL", "num": 69, "dur": "41:24", "title": "Attention Mechanism in 1 video | Seq2Seq Networks | Encoder Decoder Architecture"}, {"id": "dl-70", "track": "DL", "num": 70, "dur": "52:33", "title": "Bahdanau Attention Vs Luong Attention"}]}, {"day": 24, "dateStr": "Thu, Dec 31, 2026", "rewardTitle": "Late-Sprint Ace", "rewardDesc": "Unlocked Final Push Overdrive!", "videos": [{"id": "ml-109", "track": "ML", "num": 109, "dur": "12:52", "title": "How Random Forest Performs So Well? Bias Variance Trade-Off in Random Forest"}, {"id": "ml-110", "track": "ML", "num": 110, "dur": "12:02", "title": "Bagging Vs Random Forest | What is the difference between Bagging and Random Forest | Very Important"}, {"id": "ml-111", "track": "ML", "num": 111, "dur": "15:17", "title": "Random Forest Hyper-parameters"}, {"id": "ml-112", "track": "ML", "num": 112, "dur": "11:44", "title": "Hyperparameter Tuning Random Forest using GridSearchCV and RandomizedSearchCV | Code Example"}, {"id": "dl-71", "track": "DL", "num": 71, "dur": "1:00:05", "title": "Introduction to Transformers | Transformers Part 1"}, {"id": "dl-72", "track": "DL", "num": 72, "dur": "23:21", "title": "What is Self Attention | Transformers Part 2 | CampusX"}, {"id": "dl-73", "track": "DL", "num": 73, "dur": "1:23:24", "title": "Self Attention in Transformers | Deep Learning | Simple Explanation with Code!"}]}, {"day": 25, "dateStr": "Fri, Jan 01, 2027", "rewardTitle": "Mastery Vanguard", "rewardDesc": "Unlocked Near-Complete Legend!", "videos": [{"id": "ml-113", "track": "ML", "num": 113, "dur": "6:45", "title": "OOB Score | Out of Bag Evaluation in Random Forest | Machine Learning"}, {"id": "ml-114", "track": "ML", "num": 114, "dur": "27:20", "title": "Feature Importance using Random Forest and Decision Trees | How is Feature Importance calculated"}, {"id": "ml-115", "track": "ML", "num": 115, "dur": "17:14", "title": "How Adaboost Classifier Works? | Geometric Intuition"}, {"id": "ml-116", "track": "ML", "num": 116, "dur": "19:23", "title": "AdaBoost - A Step by Step Explanation"}, {"id": "dl-74", "track": "DL", "num": 74, "dur": "50:42", "title": "Scaled Dot Product Attention | Why do we scale Self Attention?"}, {"id": "dl-75", "track": "DL", "num": 75, "dur": "20:52", "title": "Self Attention Geometric Intuition | How to Visualize Self Attention | CampusX"}, {"id": "dl-76", "track": "DL", "num": 76, "dur": "22:35", "title": "Why is Self Attention called \"Self\"? | Self Attention Vs Luong Attention in Depth Lecture | CampusX"}]}, {"day": 26, "dateStr": "Sat, Jan 02, 2027", "rewardTitle": "Grand Finisher", "rewardDesc": "Unlocked 100-Day Conqueror Crown!", "videos": [{"id": "ml-117", "track": "ML", "num": 117, "dur": "16:27", "title": "AdaBoost Algorithm | Code from Scratch"}, {"id": "ml-118", "track": "ML", "num": 118, "dur": "11:13", "title": "AdaBoost Hyperparameters | GridSearchCV in Adaboost"}, {"id": "ml-119", "track": "ML", "num": 119, "dur": "6:17", "title": "Bagging Vs Boosting | What is the difference between Bagging and Boosting"}, {"id": "ml-120", "track": "ML", "num": 120, "dur": "32:49", "title": "Gradient Boosting Explained | How Gradient Boosting Works?"}, {"id": "dl-77", "track": "DL", "num": 77, "dur": "38:27", "title": "What is Multi-head Attention in Transformers | Multi-head Attention v Self Attention | Deep Learning"}, {"id": "dl-78", "track": "DL", "num": 78, "dur": "1:13:15", "title": "Positional Encoding in Transformers | Deep Learning | CampusX"}, {"id": "dl-79", "track": "DL", "num": 79, "dur": "46:57", "title": "Layer Normalization in Transformers | Layer Norm Vs Batch Norm"}]}, {"day": 27, "dateStr": "Sun, Jan 03, 2027", "rewardTitle": "Vault Overdrive", "rewardDesc": "Unlocked Bonus Deep-Dive Chest!", "videos": [{"id": "ml-121", "track": "ML", "num": 121, "dur": "56:42", "title": "Gradient Boosting Regression Part 2 | Mathematics of Gradient Boosting"}, {"id": "ml-122", "track": "ML", "num": 122, "dur": "1:04:33", "title": "Gradient Boosting for Classification | Geometric Intuition | CampusX"}, {"id": "ml-123", "track": "ML", "num": 123, "dur": "1:19:37", "title": "Introduction to XGBOOST | Machine Learning | CampusX"}, {"id": "ml-124", "track": "ML", "num": 124, "dur": "47:17", "title": "XGBoost for Regression | XGBoost Part 2 | CampusX"}, {"id": "dl-80", "track": "DL", "num": 80, "dur": "54:58", "title": "Transformer Architecture | Part 1 Encoder Architecture | CampusX"}, {"id": "dl-81", "track": "DL", "num": 81, "dur": "1:00:54", "title": "Masked Self Attention | Masked Multi-head Attention in Transformer | Transformer Decoder"}, {"id": "dl-82", "track": "DL", "num": 82, "dur": "34:07", "title": "Cross Attention in Transformers | 100 Days Of Deep Learning | CampusX"}]}, {"day": 28, "dateStr": "Mon, Jan 04, 2027", "rewardTitle": "Prestige Seal", "rewardDesc": "Unlocked Precision Champion Star!", "videos": [{"id": "ml-125", "track": "ML", "num": 125, "dur": "39:08", "title": "XGBoost For Classification | How XGBoost works on Classification Problems | CampusX"}, {"id": "ml-126", "track": "ML", "num": 126, "dur": "1:57:28", "title": "The Maths Behind XGBoost | Machine Learning | CampusX"}, {"id": "ml-127", "track": "ML", "num": 127, "dur": "35:20", "title": "Stacking and Blending Ensembles"}, {"id": "ml-128", "track": "ML", "num": 128, "dur": "23:58", "title": "K-Means Clustering Algorithm | Geometric Intuition | Clustering | Unsupervised Learning"}, {"id": "dl-83", "track": "DL", "num": 83, "dur": "48:26", "title": "Transformer Decoder Architecture | Deep Learning | CampusX"}, {"id": "dl-84", "track": "DL", "num": 84, "dur": "45:12", "title": "Transformer Inference | How Inference is done in Transformer? | Deep Learning | CampusX"}, {"id": "ml-129", "track": "ML", "num": 129, "dur": "10:13", "title": "K-Means Clustering Algorithm in Python | Practical Example | Student Clustering Example | sklearn"}]}, {"day": 29, "dateStr": "Tue, Jan 05, 2027", "rewardTitle": "Victory Lap", "rewardDesc": "Unlocked Final Stretch Emblem!", "videos": [{"id": "ml-130", "track": "ML", "num": 130, "dur": "33:53", "title": "K-Means Clustering Algorithm From Scratch In Python | ML Algorithms From Scratch"}, {"id": "ml-131", "track": "ML", "num": 131, "dur": "37:23", "title": "Agglomerative Hierarchical Clustering | Python Code Example"}, {"id": "ml-132", "track": "ML", "num": 132, "dur": "18:40", "title": "DBSCAN Clustering Algorithms | Density Based Clustering | How DBSCAN Works | CampusX"}, {"id": "ml-133", "track": "ML", "num": 133, "dur": "57:17", "title": "Imbalanced Data in Machine Learning | Undersampling | Oversampling | SMOTE"}, {"id": "ml-134", "track": "ML", "num": 134, "dur": "59:23", "title": "Hyperparameter Tuning using Optuna | Bayesian Optimization using Optuna"}, {"id": "buf-d29-s6", "track": "BONUS", "num": 6, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #6 (All Core Videos Scheduled!)"}, {"id": "buf-d29-s7", "track": "BONUS", "num": 7, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #7 (All Core Videos Scheduled!)"}]}, {"day": 30, "dateStr": "Wed, Jan 06, 2027", "rewardTitle": "Jan 7 Grand Champion", "rewardDesc": "Unlocked Ultimate 30-Day Mastery Trophy!", "videos": [{"id": "buf-d30-s1", "track": "BONUS", "num": 1, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #1 (All Core Videos Scheduled!)"}, {"id": "buf-d30-s2", "track": "BONUS", "num": 2, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #2 (All Core Videos Scheduled!)"}, {"id": "buf-d30-s3", "track": "BONUS", "num": 3, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #3 (All Core Videos Scheduled!)"}, {"id": "buf-d30-s4", "track": "BONUS", "num": 4, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #4 (All Core Videos Scheduled!)"}, {"id": "buf-d30-s5", "track": "BONUS", "num": 5, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #5 (All Core Videos Scheduled!)"}, {"id": "buf-d30-s6", "track": "BONUS", "num": 6, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #6 (All Core Videos Scheduled!)"}, {"id": "buf-d30-s7", "track": "BONUS", "num": 7, "dur": "Review", "title": "Buffer / Revision / Hands-On Practice Slot #7 (All Core Videos Scheduled!)"}]}], "preDone": [{"id": "ml-1", "track": "ML", "num": 1, "dur": "20:00", "title": "What is Machine Learning? | 100 Days of Machine Learning"}, {"id": "ml-2", "track": "ML", "num": 2, "dur": "16:02", "title": "AI Vs ML Vs DL for Beginners in Hindi"}, {"id": "ml-3", "track": "ML", "num": 3, "dur": "27:42", "title": "Types of Machine Learning for Beginners | Types of Machine learning in Hindi | Types of ML in Depth"}, {"id": "ml-4", "track": "ML", "num": 4, "dur": "11:28", "title": "Batch Machine Learning | Offline Vs Online Learning | Machine Learning Types"}, {"id": "ml-5", "track": "ML", "num": 5, "dur": "19:28", "title": "Online Machine Learning | Online Learning | Online Vs Offline Machine Learning"}, {"id": "ml-6", "track": "ML", "num": 6, "dur": "16:44", "title": "Instance-Based Vs Model-Based Learning | Types of Machine Learning"}, {"id": "ml-7", "track": "ML", "num": 7, "dur": "23:40", "title": "Challenges in Machine Learning | Problems in Machine Learning"}, {"id": "ml-8", "track": "ML", "num": 8, "dur": "29:02", "title": "Application of Machine Learning | Real Life Machine Learning Applications"}, {"id": "ml-9", "track": "ML", "num": 9, "dur": "25:13", "title": "Machine Learning Development Life Cycle | MLDLC in Data Science"}, {"id": "ml-10", "track": "ML", "num": 10, "dur": "26:23", "title": "Data Engineer Vs Data Analyst Vs Data Scientist Vs ML Engineer | Data Science Job Roles"}, {"id": "ml-11", "track": "ML", "num": 11, "dur": "41:29", "title": "What are Tensors | Tensor In-depth Explanation | Tensor in Machine Learning"}, {"id": "ml-12", "track": "ML", "num": 12, "dur": "37:06", "title": "Installing Anaconda For Data Science | Jupyter Notebook for Machine Learning | Google Colab for ML"}, {"id": "ml-13", "track": "ML", "num": 13, "dur": "30:43", "title": "End to End Toy Project | Day 13 | 100 Days of Machine Learning"}, {"id": "ml-14", "track": "ML", "num": 14, "dur": "22:22", "title": "How to Frame a Machine Learning Problem | How to plan a Data Science Project Effectively"}, {"id": "ml-15", "track": "ML", "num": 15, "dur": "36:30", "title": "Working with CSV files | Day 15 | 100 Days of Machine Learning"}, {"id": "ml-16", "track": "ML", "num": 16, "dur": "17:00", "title": "Working with JSON/SQL | Day 16 | 100 Days of Machine Learning"}, {"id": "dl-1", "track": "DL", "num": 1, "dur": "18:32", "title": "100 Days of Deep Learning | Course Announcement"}], "totalMl": 134, "totalDl": 84};
+    const STORAGE_KEY = "sprint_ml_dl_30d_v1";
+    const CELEBRATED_KEY = "sprint_ml_dl_celebrated_v1";
+    const SNAPSHOT_KEY = "sprint_ml_dl_30d_snapshot_v1";
+    const WINDOW_BACKUP_PREFIX = "SPRINT_ML_DL_30D_BACKUP:";
+
+    const validVideoIds = new Set(
+      SPRINT_DATA.scheduleDays.flatMap(d => d.videos.map(v => v.id))
+    );
+
+    const state = {
+      checked: new Set(),
+      celebratedDays: new Set(),
+      search: "",
+      dayFilter: "all"
+    };
+
+    function showStatus(msg, isWarning = false) {
+      const el = document.getElementById("statusMessage");
+      el.textContent = msg;
+      el.style.color = isWarning ? "#fcd34d" : "#6ee7b7";
+    }
+
+    function updateSnapshotMeta() {
+      const metaEl = document.getElementById("snapshotMeta");
+      try {
+        const raw = localStorage.getItem(SNAPSHOT_KEY);
+        if (!raw) {
+          metaEl.textContent = "No manual snapshot saved yet.";
+          return;
+        }
+        const snap = JSON.parse(raw);
+        const count = Array.isArray(snap.checked) ? snap.checked.length : 0;
+        const when = snap.savedAt ? new Date(snap.savedAt).toLocaleString() : "Saved";
+        metaEl.textContent = `Recovery Snapshot: ${count} ticks · ${when}`;
+      } catch (e) {
+        metaEl.textContent = "Recovery snapshot available.";
+      }
+    }
+
+    function sanitizeIds(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(id => typeof id === "string" && validVideoIds.has(id));
+    }
+
+    function sanitizeDays(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr
+        .map(d => Number(d))
+        .filter(d => Number.isInteger(d) && d >= 1 && d <= 30);
+    }
+
+    function loadState() {
+      let loadedFromStorage = false;
+      try {
+        const cRaw = localStorage.getItem(STORAGE_KEY);
+        const celRaw = localStorage.getItem(CELEBRATED_KEY);
+        if (cRaw !== null) {
+          const parsedC = JSON.parse(cRaw);
+          state.checked = new Set(sanitizeIds(parsedC));
+          loadedFromStorage = true;
+        }
+        if (celRaw !== null) {
+          const parsedCel = JSON.parse(celRaw);
+          state.celebratedDays = new Set(sanitizeDays(parsedCel));
+        }
+      } catch (e) {}
+
+      // Fallback recovery from window.name if localStorage was empty or blocked
+      if (!loadedFromStorage && typeof window.name === "string" && window.name.startsWith(WINDOW_BACKUP_PREFIX)) {
+        try {
+          const parsedWin = JSON.parse(window.name.slice(WINDOW_BACKUP_PREFIX.length));
+          state.checked = new Set(sanitizeIds(parsedWin.checked));
+          state.celebratedDays = new Set(sanitizeDays(parsedWin.celebratedDays));
+          showStatus("Recovered progress from session backup.");
+        } catch (e) {}
+      }
+    }
+
+    function saveState(reasonMsg = "") {
+      const serialized = {
+        checked: Array.from(state.checked),
+        celebratedDays: Array.from(state.celebratedDays),
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(serialized.checked));
+        localStorage.setItem(CELEBRATED_KEY, JSON.stringify(serialized.celebratedDays));
+      } catch (e) {
+        showStatus("Browser localStorage blocked; using session & JSON export backup.", true);
+      }
+      try {
+        window.name = WINDOW_BACKUP_PREFIX + JSON.stringify(serialized);
+      } catch (e) {}
+      if (reasonMsg) {
+        showStatus(reasonMsg);
+      }
+    }
+
+    function createRecoverySnapshot() {
+      const snap = {
+        savedAt: new Date().toISOString(),
+        checked: Array.from(state.checked),
+        celebratedDays: Array.from(state.celebratedDays)
+      };
+      try {
+        localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snap));
+        updateSnapshotMeta();
+        showStatus(`Saved recovery snapshot with ${snap.checked.length} ticked videos.`);
+      } catch (e) {
+        showStatus("Could not write recovery snapshot in this browser mode.", true);
+      }
+    }
+
+    function revertToSnapshot() {
+      try {
+        const raw = localStorage.getItem(SNAPSHOT_KEY);
+        if (!raw) {
+          showStatus("No recovery snapshot found. Click 'Save Recovery Snapshot' or 'Import Backup JSON' first.", true);
+          return;
+        }
+        const snap = JSON.parse(raw);
+        state.checked = new Set(sanitizeIds(snap.checked));
+        state.celebratedDays = new Set(sanitizeDays(snap.celebratedDays));
+        saveState(`Reverted progress to snapshot (${state.checked.size} ticked videos).`);
+        renderDays();
+        updateSummary();
+      } catch (e) {
+        showStatus("Recovery snapshot was corrupted and could not be reverted.", true);
+      }
+    }
+
+    function triggerDayReward(dayObj) {
+      document.getElementById("rewardDayBanner").textContent = `COMPLETED DAY ${dayObj.day}!`;
+      document.getElementById("rewardBadgeName").textContent = `🎁 Reward: ${dayObj.rewardTitle}`;
+      document.getElementById("rewardDesc").textContent = `${dayObj.rewardDesc} (${dayObj.dateStr})`;
+      document.getElementById("rewardOverlay").classList.add("show");
+    }
+
+    document.getElementById("closeRewardBtn").addEventListener("click", () => {
+      document.getElementById("rewardOverlay").classList.remove("show");
+    });
+
+    document.getElementById("rewardOverlay").addEventListener("click", e => {
+      if (e.target.id === "rewardOverlay") {
+        e.target.classList.remove("show");
+      }
+    });
+
+    function renderPreDone() {
+      const box = document.getElementById("preDoneList");
+      box.innerHTML = SPRINT_DATA.preDone.map(v => `
+        <div class="predone-chip">
+          <strong>${escapeHtml(v.track)} #${v.num}</strong> (${escapeHtml(v.dur)}) — ${escapeHtml(v.title)}
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("togglePreDone").addEventListener("click", () => {
+      const list = document.getElementById("preDoneList");
+      const label = document.getElementById("preDoneToggleLabel");
+      const open = list.classList.toggle("open");
+      label.textContent = open ? "Hide 17 Completed" : "Show 17 Completed";
+    });
+
+    function renderDays() {
+      const container = document.getElementById("daysContainer");
+      const q = state.search.trim().toLowerCase();
+
+      const cardsHtml = SPRINT_DATA.scheduleDays.map(dayObj => {
+        const doneCount = dayObj.videos.filter(v => state.checked.has(v.id)).length;
+        const totalCount = dayObj.videos.length;
+        const complete = doneCount === totalCount && totalCount > 0;
+        const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        if (state.dayFilter === "incomplete" && complete) return "";
+        if (state.dayFilter === "completed" && !complete) return "";
+
+        const dayMatchesSearch = !q ||
+          `day ${dayObj.day}`.includes(q) ||
+          dayObj.dateStr.toLowerCase().includes(q) ||
+          dayObj.rewardTitle.toLowerCase().includes(q);
+
+        const matchingVideos = dayMatchesSearch
+          ? dayObj.videos
+          : dayObj.videos.filter(v =>
+              v.title.toLowerCase().includes(q) ||
+              v.track.toLowerCase().includes(q) ||
+              `${v.track.toLowerCase()} #${v.num}`.includes(q)
+            );
+
+        if (q && matchingVideos.length === 0) return "";
+
+        const videosHtml = matchingVideos.map(v => {
+          const isChecked = state.checked.has(v.id);
+          return `
+            <label class="vid-item ${isChecked ? "done" : ""}" data-vid="${escapeHtml(v.id)}">
+              <input type="checkbox" ${isChecked ? "checked" : ""} />
+              <div>
+                <div class="vid-meta">
+                  <span class="track-tag t-${escapeHtml(v.track)}">${escapeHtml(v.track)} #${v.num}</span>
+                  <span class="dur-tag">⏱ ${escapeHtml(v.dur)}</span>
+                </div>
+                <div class="vid-title">${escapeHtml(v.title)}</div>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <article class="day-card ${complete ? "day-completed" : ""}" id="day-card-${dayObj.day}">
+            <div class="day-header">
+              <div class="day-title-group">
+                <span class="day-num">DAY ${dayObj.day}</span>
+                <span class="day-date">${escapeHtml(dayObj.dateStr)}</span>
+                <span class="day-pill-status">${complete ? `COMPLETED DAY ${dayObj.day} ✓` : `${doneCount}/${totalCount} Videos Done`}</span>
+              </div>
+              <div class="reward-preview">
+                <span>${complete ? "🏆 Unlocked:" : "🎁 Reward:"}</span>
+                <span>${escapeHtml(dayObj.rewardTitle)}</span>
+              </div>
+            </div>
+            <div class="day-bar-wrap">
+              <div class="day-bar-track"><div class="day-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="video-list">${videosHtml}</div>
+          </article>
+        `;
+      }).join("");
+
+      container.innerHTML = cardsHtml || `<div style="text-align:center;padding:32px;color:var(--muted)">No matching days or videos found.</div>`;
+    }
+
+    function updateSummary() {
+      let totalSlots = 0;
+      let checkedSlots = 0;
+      let completedDays = 0;
+      let mlSprintChecked = 0;
+      let dlSprintChecked = 0;
+
+      for (const d of SPRINT_DATA.scheduleDays) {
+        totalSlots += d.videos.length;
+        let dDone = 0;
+        for (const v of d.videos) {
+          if (state.checked.has(v.id)) {
+            checkedSlots++;
+            dDone++;
+            if (v.track === "ML") mlSprintChecked++;
+            if (v.track === "DL") dlSprintChecked++;
+          }
+        }
+        if (dDone === d.videos.length && d.videos.length > 0) completedDays++;
+      }
+
+      const totalMlDone = 16 + mlSprintChecked;
+      const totalDlDone = 1 + dlSprintChecked;
+      const sprintPct = totalSlots ? Math.round((checkedSlots / totalSlots) * 100) : 0;
+
+      document.getElementById("sprintProgLabel").textContent =
+        `Sprint Checklist Progress: ${checkedSlots} / ${totalSlots} daily slots checked (${completedDays} / 30 days completed)`;
+      document.getElementById("sprintProgPct").textContent = `${sprintPct}%`;
+      document.getElementById("sprintProgFill").style.width = `${sprintPct}%`;
+
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-box">
+          <div class="stat-lbl">Completed Days</div>
+          <div class="stat-val" style="color:#34d399">${completedDays} / 30</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Sprint Videos Ticked</div>
+          <div class="stat-val" style="color:#7dd3fc">${checkedSlots} / ${totalSlots}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Total ML Playlist</div>
+          <div class="stat-val" style="color:#38bdf8">${totalMlDone} / ${SPRINT_DATA.totalMl}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Total DL Playlist</div>
+          <div class="stat-val" style="color:#c084fc">${totalDlDone} / ${SPRINT_DATA.totalDl}</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("change", e => {
+      if (e.target.matches('.vid-item input[type="checkbox"]')) {
+        const label = e.target.closest(".vid-item");
+        const vidId = label?.dataset.vid;
+        if (!vidId) return;
+
+        if (e.target.checked) {
+          state.checked.add(vidId);
+        } else {
+          state.checked.delete(vidId);
+        }
+
+        for (const dayObj of SPRINT_DATA.scheduleDays) {
+          const allDone = dayObj.videos.every(v => state.checked.has(v.id));
+          if (allDone && !state.celebratedDays.has(dayObj.day)) {
+            state.celebratedDays.add(dayObj.day);
+            saveState(`Saved & unlocked Day ${dayObj.day} reward!`);
+            renderDays();
+            updateSummary();
+            triggerDayReward(dayObj);
+            return;
+          }
+          if (!allDone && state.celebratedDays.has(dayObj.day)) {
+            state.celebratedDays.delete(dayObj.day);
+          }
+        }
+
+        saveState("Progress saved automatically.");
+        renderDays();
+        updateSummary();
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderDays();
+    });
+
+    for (const [id, mode] of [["filterAll", "all"], ["filterIncomplete", "incomplete"], ["filterCompleted", "completed"]]) {
+      document.getElementById(id).addEventListener("click", () => {
+        state.dayFilter = mode;
+        document.querySelectorAll("#filterAll, #filterIncomplete, #filterCompleted").forEach(b => b.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        renderDays();
+      });
+    }
+
+    document.getElementById("snapshotBtn").addEventListener("click", createRecoverySnapshot);
+    document.getElementById("revertSnapshotBtn").addEventListener("click", revertToSnapshot);
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const data = {
+        app: "sprint-ml-dl-30d",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        checkedCount: state.checked.size,
+        checked: Array.from(state.checked),
+        celebratedDays: Array.from(state.celebratedDays)
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sprint-checklist-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showStatus(`Exported backup JSON (${data.checkedCount} ticked videos).`);
+    });
+
+    const importInput = document.getElementById("importFileInput");
+    document.getElementById("importBtn").addEventListener("click", () => importInput.click());
+    importInput.addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const rawList = Array.isArray(parsed) ? parsed : parsed?.checked;
+          if (!Array.isArray(rawList)) {
+            throw new Error("Missing checked array");
+          }
+          const cleanChecked = sanitizeIds(rawList);
+          const cleanDays = Array.isArray(parsed?.celebratedDays) ? sanitizeDays(parsed.celebratedDays) : [];
+          state.checked = new Set(cleanChecked);
+          state.celebratedDays = new Set(cleanDays);
+          saveState(`Reverted/imported ${state.checked.size} ticked videos from JSON backup.`);
+          renderDays();
+          updateSummary();
+        } catch (err) {
+          showStatus("Invalid JSON backup file. No changes were applied.", true);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset all 30-day sprint ticks and unlocked day rewards? (Tip: Save a Recovery Snapshot or Export Backup JSON first if you want to revert later.)")) return;
+      state.checked.clear();
+      state.celebratedDays.clear();
+      saveState("All 30-day sprint ticks reset.");
+      renderDays();
+      updateSummary();
+    });
+
+    loadState();
+    updateSnapshotMeta();
+    renderPreDone();
+    renderDays();
+    updateSummary();
+  </script>
+</body>
+</html>
